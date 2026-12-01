@@ -1,0 +1,5 @@
+1) sudo apt update 
+
+2) sudo apt install python3-venv 
+
+3) После в проекте удалить venv и заново прописать python3 -m venv venv 
