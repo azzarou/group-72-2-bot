@@ -6,8 +6,10 @@ from aiogram.filters import Command
 import asyncio
 import logging
 from decouple import config
+from database.main_db import create_table
+from handlers.fsmHM import router_fsm_hm
 
-token_bot = config("TOKEN_BOT")
+token_bot = config("TOKEN_BOT").strip()
 
 bot = Bot(token=token_bot)
 
@@ -43,11 +45,29 @@ async def random_handler(message: Message):
     number = random.randint(1, 100)
     await message.answer(f'Твоё случайное число: {number}')
 
+
 # =============== Запуск кода ===============
+async def on_startup():
+    await create_table()
+    logging.info("База данных успешно подключена!")
+
+@router.message(Command('menu'))
+async def menu_handler(message: Message):
+    await message.answer(
+        "Доступные команды:\n"
+        "/form — запись на пробное занятие\n"
+        "/time — текущее время\n"
+        "/random — случайное число"
+    )
+
+
 async def main():
     dp = Dispatcher()
     dp.include_router(router=router)
+    dp.include_router(router=router_fsm_hm)
+    dp.startup.register(on_startup)
     await dp.start_polling(bot)
+
 
 if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO)

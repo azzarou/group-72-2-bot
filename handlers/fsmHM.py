@@ -3,6 +3,7 @@ from aiogram.types import Message
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
+from database.main_db import add_trial_lesson
 
 
 router_fsm_hm = Router()
@@ -33,7 +34,7 @@ async def add_age(message: Message, state: FSMContext):
         await message.answer("Пожалуйста, введите возраст цифрами (например, 18):")
         return
 
-    await state.update_data(age=message.text)
+    await state.update_data(age=int(message.text))
     await message.answer("Введите ваш номер телефона для связи:")
     await state.set_state(TrialLessonForm.phone)
 
@@ -44,8 +45,14 @@ async def add_phone(message: Message, state: FSMContext):
 
     data = await state.get_data()
 
+    await add_trial_lesson(
+        name=data["name"],
+        age=data["age"],
+        phone=data["phone"]
+    )
+
     await message.answer(
-        f"Заявка оформлена!\n"
+        f"Заявка оформлена и сохранена!\n"
         f"Имя - {data['name']} \n"
         f"Возраст - {data['age']} \n"
         f"Телефон - {data['phone']}"
