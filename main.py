@@ -54,10 +54,14 @@ async def on_startup():
 @router.message(Command('menu'))
 async def menu_handler(message: Message):
     await message.answer(
-        "Доступные команды:\n"
-        "/form — запись на пробное занятие\n"
-        "/time — текущее время\n"
-        "/random — случайное число"
+        "Все доступные команды бота:\n\n"
+        "/start — запустить бота\n"
+        "/menu — показать список всех команд\n"
+        "/form — записаться на пробное занятие\n"
+        "/list — посмотреть все заявки\n"
+        "/mem — получить мем\n"
+        "/time — узнать текущее время\n"
+        "/random — получить случайное число"
     )
 
 
