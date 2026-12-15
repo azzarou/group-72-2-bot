@@ -1,5 +1,5 @@
 from aiogram import Router
-from aiogram.types import Message
+from aiogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
@@ -83,10 +83,16 @@ async def show_applications_list(message: Message):
 
     for app in applications:
         lesson_id, name, age, phone, course = app
+        delete_kb = InlineKeyboardMarkup(
+            inline_keyboard=[
+                [InlineKeyboardButton(text="🗑 Удалить", callback_data=f"delete:{lesson_id}")]
+            ]
+        )
         await message.answer(
             f"Заявка №{lesson_id}\n"
             f"Имя: {name}\n"
             f"Возраст: {age}\n"
             f"Телефон: {phone}\n"
-            f"Направление: {course}"
+            f"Направление: {course}",
+            reply_markup=delete_kb
         )

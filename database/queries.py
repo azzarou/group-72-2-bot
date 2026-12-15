@@ -12,18 +12,16 @@ CREATE TABLE IF NOT EXISTS lesson_details (
     lesson_id INTEGER NOT NULL,
     phone TEXT NOT NULL,
     course TEXT NOT NULL,
-    FOREIGN KEY (lesson_id) REFERENCES trial_lessons (id)
+    FOREIGN KEY (lesson_id) REFERENCES trial_lessons(id)
 );
 """
 
 INSERT_TRIAL_LESSON = """
-INSERT INTO trial_lessons (name, age)
-VALUES (?, ?);
+INSERT INTO trial_lessons (name, age) VALUES (?, ?);
 """
 
 INSERT_LESSON_DETAILS = """
-INSERT INTO lesson_details (lesson_id, phone, course)
-VALUES (?, ?, ?);
+INSERT INTO lesson_details (lesson_id, phone, course) VALUES (?, ?, ?);
 """
 
 SELECT_ALL_APPLICATIONS_JOIN = """
@@ -36,3 +34,7 @@ SELECT
 FROM trial_lessons
 INNER JOIN lesson_details ON trial_lessons.id = lesson_details.lesson_id;
 """
+
+DELETE_PRODUCT_DETAILS = "DELETE FROM lesson_details WHERE lesson_id = ?"
+
+DELETE_PRODUCT_MAIN = "DELETE FROM trial_lessons WHERE id = ?"

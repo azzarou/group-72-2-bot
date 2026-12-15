@@ -15,3 +15,13 @@ menu_inline = InlineKeyboardMarkup(
         [InlineKeyboardButton(text='Мем', callback_data='mem')]
     ]
 )
+
+
+confirm_delete_kb = InlineKeyboardMarkup(
+    inline_keyboard=[
+        [
+            InlineKeyboardButton(text='✅ Да, удалить', callback_data='confirm_delete_yes'),
+            InlineKeyboardButton(text='❌ Отмена', callback_data='confirm_delete_no')
+        ]
+    ]
+)

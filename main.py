@@ -8,13 +8,14 @@ import logging
 from decouple import config
 from database.main_db import create_table
 from handlers.fsmHM import router_fsm_hm
+from handlers.delete_product import router_delete
 
 token_bot = config("TOKEN_BOT").strip()
 
 bot = Bot(token=token_bot)
 
 router = Router()
-# =============== Обработчики ===============
+
 
 @router.message(Command('start'))
 async def start_handler(message: Message):
@@ -46,10 +47,10 @@ async def random_handler(message: Message):
     await message.answer(f'Твоё случайное число: {number}')
 
 
-# =============== Запуск кода ===============
 async def on_startup():
     await create_table()
     logging.info("База данных успешно подключена!")
+
 
 @router.message(Command('menu'))
 async def menu_handler(message: Message):
@@ -69,6 +70,7 @@ async def main():
     dp = Dispatcher()
     dp.include_router(router=router)
     dp.include_router(router=router_fsm_hm)
+    dp.include_router(router=router_delete)
     dp.startup.register(on_startup)
     await dp.start_polling(bot)
 
