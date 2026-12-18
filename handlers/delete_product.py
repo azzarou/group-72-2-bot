@@ -3,7 +3,7 @@ from aiogram.types import CallbackQuery
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 
-from database.main_db import delete_product
+from database import main_db
 from handlers.buttons import confirm_delete_kb
 
 router_delete = Router()
@@ -17,7 +17,7 @@ async def ask_delete(call: CallbackQuery, state: FSMContext):
     await state.update_data(article=article)
     await state.set_state(DeleteState.confirm)
 
-    await call.message.answer(f'Точно удалить товар {article}?', reply_markup=confirm_delete_kb)
+    await call.message.answer(f'Вы уверены, что хотите удалить товар с артикулом {article}?', reply_markup=confirm_delete_kb)
     await call.answer()
 
 @router_delete.callback_query(DeleteState.confirm, F.data == 'confirm_delete_yes')
@@ -25,10 +25,10 @@ async def yes_delete_handler(call: CallbackQuery, state: FSMContext):
     data = await state.get_data()
     article = data['article']
 
-    await delete_product(article)
+    await main_db.delete_product(article)
     await state.clear()
 
-    await call.message.answer(f'Товар {article} удалён!')
+    await call.message.answer(f'Товар с артикулом {article} удалён!')
     await call.answer()
 
 @router_delete.callback_query(DeleteState.confirm, F.data == 'confirm_delete_no')

@@ -7,6 +7,11 @@ import asyncio
 import logging
 from decouple import config
 from database.main_db import create_table
+
+from handlers.commands import router_commands
+from handlers.fsm_add_products import router_fsm
+from handlers.fsm_edit_products import router_fsm_edit
+from handlers.fsm_registration_staff import router_staff
 from handlers.fsmHM import router_fsm_hm
 from handlers.delete_product import router_delete
 
@@ -58,6 +63,9 @@ async def menu_handler(message: Message):
         "Все доступные команды бота:\n\n"
         "/start — запустить бота\n"
         "/menu — показать список всех команд\n"
+        "/products — посмотреть товары\n"
+        "/add_product — добавить товар\n"
+        "/register_staff — регистрация персонала\n"
         "/form — записаться на пробное занятие\n"
         "/list — посмотреть все заявки\n"
         "/mem — получить мем\n"
@@ -69,6 +77,10 @@ async def menu_handler(message: Message):
 async def main():
     dp = Dispatcher()
     dp.include_router(router=router)
+    dp.include_router(router=router_commands)
+    dp.include_router(router=router_fsm)
+    dp.include_router(router=router_fsm_edit)
+    dp.include_router(router=router_staff)
     dp.include_router(router=router_fsm_hm)
     dp.include_router(router=router_delete)
     dp.startup.register(on_startup)
